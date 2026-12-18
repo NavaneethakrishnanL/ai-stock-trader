@@ -1,0 +1,23 @@
+# Optional — only needed for backtest/engine.py and
+# models/walk_forward_train.py. Install AFTER requirements.txt:
+#
+#   pip install -r requirements-backtest.txt
+#
+# vectorbt depends on numba -> llvmlite, which needs a matching
+# prebuilt wheel for your Python version/OS or a working LLVM
+# toolchain to build from source. If this fails:
+#
+#   1. Easiest fix: use Python 3.11 instead of 3.12 for this venv —
+#      llvmlite's prebuilt wheels lag behind new Python releases.
+#        python3.11 -m venv venv && source venv/bin/activate
+#        pip install -r requirements.txt -r requirements-backtest.txt
+#
+#   2. macOS alternative: install LLVM via Homebrew first, then retry:
+#        brew install llvm
+#        pip install -r requirements-backtest.txt
+#
+#   3. If you don't need the backtest/walk-forward modules yet, skip
+#      this file entirely — api/main_paper.py, api/main_live.py, and
+#      data/fetch_prices.py all run fine without it.
+
+vectorbt>=0.26

@@ -1,0 +1,37 @@
+# Core dependencies — everything needed to fetch data, compute
+# signals, and run either API (paper or live). Install this first.
+#
+#   pip install -r requirements.txt
+#
+# Backtesting (vectorbt) is separate — see requirements-backtest.txt —
+# because it pulls in numba/llvmlite, which needs a compiled
+# toolchain and can fail to build on some Python/OS combinations
+# (notably Python 3.12 on macOS). None of the above is needed just
+# to run the API and paper-trade.
+
+# --- data ---
+yfinance>=0.2.40
+pandas>=2.2
+numpy>=1.26
+pyarrow>=16.0          # parquet storage
+requests>=2.31
+python-dotenv>=1.0
+
+# --- features / NLP ---
+scikit-learn>=1.4
+# sentence-transformers>=3.0   # optional, only needed for embedding-based sentiment — heavy install, uncomment if you build that out
+
+# --- modeling ---
+xgboost>=2.0
+scipy>=1.13
+
+# --- api ---
+fastapi>=0.111
+uvicorn[standard]>=0.30
+pydantic>=2.7
+
+# --- broker: INDstocks (IndMoney) uses plain `requests`, already listed above ---
+
+# --- dev/test ---
+pytest>=8.2
+httpx>=0.27      # needed for FastAPI's TestClient in tests
